@@ -23,6 +23,7 @@ const crypto = require('crypto');
 const HOME = __dirname;
 const BIN_DIR = path.join(HOME, 'bin');
 const BIN = path.join(BIN_DIR, 'llama-server');
+process.env.LD_LIBRARY_PATH = BIN_DIR;
 const MODEL = path.join(HOME, 'muse-qwen3-1.7b-q4_k_m.gguf');
 const MODEL_SHA256 = '634a31a93e1d640db76a5e10d23ce919674196445da81e253bac1173f72f4236';
 const MODEL_SIZE = 1107409312;
@@ -108,6 +109,9 @@ async function ensureBinary() {
   if (!found) throw new Error('llama-server tidak ditemukan di dalam arsip.');
   fs.copyFileSync(found, BIN);
   fs.chmodSync(BIN, 0o755);
+  // Binary llama.cpp ditautkan dinamis — salin semua .so pendamping ke bin/
+  // (kalau tidak, llama-server gagal jalan dengan exit 127).
+  await run('sh', ['-c', 'find ' + tmpDir + ' -name "*.so*" -exec cp {} ' + BIN_DIR + '/ \\; || true']);
   fs.rmSync(tmpTar, { force: true });
   fs.rmSync(tmpDir, { recursive: true, force: true });
   log('binary siap, cek versi:');
