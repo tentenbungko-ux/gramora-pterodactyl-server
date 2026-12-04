@@ -25,14 +25,14 @@ const BIN_DIR = path.join(HOME, 'bin');
 const BIN = path.join(BIN_DIR, 'llama-server');
 process.env.LD_LIBRARY_PATH = BIN_DIR;
 const MODEL = path.join(HOME, 'muse-qwen3-1.7b-q4_k_m.gguf');
-const MODEL_SHA256 = '634a31a93e1d640db76a5e10d23ce919674196445da81e253bac1173f72f4236';
+const MODEL_SHA256 = 'f6244c98204f702073972ab7836ac8eaed06f26a2a2519deefe86aeece2a8ea9';
 const MODEL_SIZE = 1107409312;
 const PARTS = ['001', '002', '003', '004', '005', '006'];
 
 const LLAMA_URL =
   'https://github.com/ggml-org/llama.cpp/releases/download/b12864/llama-b12864-bin-ubuntu-x64.tar.gz';
 const MODEL_BASE =
-  'https://github.com/tentenbungko-ux/gramora-speak-releases/releases/download/model-v190';
+  'https://github.com/tentenbungko-ux/gramora-speak-releases/releases/download/model-v192';
 
 const PORT = process.env.SERVER_PORT || '3297';
 const CTX_SIZE = process.env.CTX_SIZE || '2048';
