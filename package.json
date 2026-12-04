@@ -1,0 +1,1 @@
+{"description":"Gramora local AI server for the Pterodactyl NodeJs egg (Sobat server). Downloads llama-server + the v190 model on first boot, then keeps llama-server running.","license":"MIT","name":"gramora-server","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
