@@ -25,14 +25,14 @@ const BIN_DIR = path.join(HOME, 'bin');
 const BIN = path.join(BIN_DIR, 'llama-server');
 process.env.LD_LIBRARY_PATH = BIN_DIR;
 const MODEL = path.join(HOME, 'muse-qwen3-1.7b-q4_k_m.gguf');
-const MODEL_SHA256 = 'a62ed0fecf9ffff87dd89bec1b3cc5312cbefdf6bf644829a8225ec4262e15e9';
-const MODEL_SIZE = 1107409152;
+const MODEL_SHA256 = '5092917af3b7231725cb3cbf5c5efe10e03599b34627fbe55b12b6a915972f24';
+const MODEL_SIZE = 1107409312;
 const PARTS = ['001', '002', '003', '004', '005', '006'];
 
 const LLAMA_URL =
   'https://github.com/ggml-org/llama.cpp/releases/download/b12864/llama-b12864-bin-ubuntu-x64.tar.gz';
 const MODEL_BASE =
-  'https://github.com/tentenbungko-ux/gramora-speak-releases/releases/download/model-v193';
+  'https://github.com/tentenbungko-ux/gramora-speak-releases/releases/download/model-v194';
 
 const PORT = process.env.SERVER_PORT || '3297';
 const CTX_SIZE = process.env.CTX_SIZE || '2048';
@@ -150,7 +150,7 @@ async function ensureModel() {
     }
     fs.rmSync(MODEL, { force: true });
   }
-  log('unduh model v193 (6 bagian, total ~1,1 GB, sekali saja)...');
+  log('unduh model v194 (6 bagian, total ~1,1 GB, sekali saja)...');
   for (const part of PARTS) {
     const dest = `${MODEL}.${part}`;
     if (fs.existsSync(dest)) {
@@ -165,7 +165,7 @@ async function ensureModel() {
     fs.rmSync(MODEL, { force: true });
     throw new Error(`SHA-256 model tetap tidak cocok setelah unduh (${hash}).`);
   }
-  log('SHA-256 cocok — model v193 siap.');
+  log('SHA-256 cocok — model v194 siap.');
 }
 
 function startLlama() {
